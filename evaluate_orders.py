@@ -70,16 +70,43 @@ def last_number(text: str) -> dict:
 
 def commitment_rule(text: str) -> dict:
     """Small, intentionally incomplete baseline. No labels or stock sent here."""
-    if re.search(r"\b(deciding|hold off|svarstome|nerezervuokite|add|pridėkite)\b", text, re.I):
-        return {"quantity": None, "quote": ""}
-    for clause in reversed(re.split(r"[.!]", text)):
-        if re.search(r"\b(take|change|need|book|make that|confirmed|imam|imame|keičiame|"
-                     r"reikia|apsistojome|užsakome)\b", clause, re.I):
-            result = last_number(clause)
-            if result["quantity"] is not None:
-                result["quote"] = clause.strip()
-                return result
-    return {"quantity": None, "quote": ""}
+    review = {"quantity": None, "quote": ""}
+    if re.search(r"\b(deciding|hold off|svarstome|nerezervuokite|add|pridėkite|or|arba|"
+                 r"maybe|galbūt|if|jei|not|ne|cancel|pause)\b", text, re.I):
+        return review
+    # Splitting an amount, decimal or range could invent a smaller order.
+    if re.search(r"\d\s*[-–—/.,]\s*\d|[-−]\s*\d", text):
+        return review
+    selected = None
+    correcting = False
+    for raw in re.split(r"[,;.!–—]|\s+-\s+", text):
+        clause = raw.strip()
+        if not clause:
+            continue
+        if re.fullmatch(r"actually|correction|tikslinu", clause, re.I):
+            correcting = True
+            continue
+        revision = correcting or re.search(r"\b(change|make that|keičiame)\b", clause, re.I)
+        if "?" in clause or re.match(r"(could|would|can|ar|kiek)\b", clause, re.I):
+            if revision or not re.search(r"\b(price|budget|cost|cheaper|kain\w*|sumą|biudžet\w*|nuolaid\w*)\b",
+                                         clause, re.I):
+                return review
+            continue
+        values = NUMBER.findall(clause)
+        if not revision and not re.search(r"\b(take|need|book|confirmed|imam|imame|reikia|"
+                                          r"apsistojome|užsakome)\b", clause, re.I):
+            if values and not re.match(r"(delivery|reference|atsiimsime)\b", clause, re.I):
+                return review
+            continue
+        # Two quantities are valid only in an explicit replacement, e.g. from 10 to 12.
+        if len(values) != 1 and not (revision and len(values) == 2 and
+                                     re.search(r"\b(from .+ to|iš .+ į)\b", clause, re.I)):
+            return review
+        if selected and (not revision or len(values) == 2) and selected["quantity"] != as_number(values[0]):
+            return review
+        selected = {"quantity": as_number(values[-1]), "quote": clause}
+        correcting = False
+    return review if correcting or selected is None else selected
 
 
 PROMPT = """Read this single fictional English or Lithuanian rental request.

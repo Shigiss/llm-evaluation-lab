@@ -10,6 +10,8 @@ A rental team has 11 lights. A message contains both 10 and 12. Should the syste
 
 [Try the interactive example](https://xfiction-lab.shigis.chatgpt.site/#orders) · [Read the failure analysis](FINDINGS.md) · [Inspect all 20 cases](cases.jsonl) · [Tests](tests/test_orders.py)
 
+![Flow · Propose the order quantity, verify the quote, score the decision](media/flow.svg)
+
 ## Run the evaluation
 
 From the repository root, use Python 3.11+ with the standard library. The default run is offline and requires no API key.
@@ -29,6 +31,10 @@ The public suite has ten English and ten Lithuanian requests. It compares two de
 | Commitment rule | 18/20 | 4/6 | 0 |
 
 **The better score hides two missed shortages.** Both involve an addition to an existing order. The total is implicit, and the evidence check requires a direct quote containing the final number. [See the trade-off](FINDINGS.md).
+
+## Engineering note · One comma, one false shortage
+
+“Imam 10 lempų, ar 12 kainuotų tiek pat?” The original rule treated the price question as an order for 12. The revised reader keeps the exact commitment to 10 across punctuation changes and still accepts explicit revisions. [Read the debugging note](https://github.com/Shigiss/xfiction-agent-lab/blob/main/notes/comma.md) or run `python -m unittest discover -s tests -k price_question -v`.
 
 ## Compare local language models
 
@@ -61,3 +67,5 @@ flowchart TD
 - **Limits** include a small number vocabulary, one item per request and no support for arithmetic evidence. The rules were developed on these fixtures. These scores measure regression behavior. Real-world accuracy remains unknown.
 
 The XFiction page is a separate stock simulation with preset interpretations. [Earlier local model experiments](FINDINGS.md) used different data. No customer orders or private repositories are included.
+
+[Share image](media/social-preview.png) · [XFiction Agent Lab](https://shigiss.github.io/xfiction-agent-lab/) · [Sigitas Pečiukaitis](https://github.com/Shigiss)

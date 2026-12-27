@@ -19,6 +19,28 @@ class OrderTests(unittest.TestCase):
             self.assertEqual([evaluate(c, commitment_rule).action for c in cases],
                              ["enough", "shortage", "review"])
 
+    def test_price_question_preserves_exact_commitment_across_punctuation(self):
+        for order, question in [
+            ("Imam 10 lempų", "ar 12 kainuotų tiek pat?"),
+            ("We will take 10 lamps", "could 12 fit the same budget?"),
+        ]:
+            for separator in [". ", ", ", "; ", " - ", " – ", " — "]:
+                text = order + separator + question
+                with self.subTest(text=text):
+                    proposal = commitment_rule(text)
+                    self.assertEqual(proposal["quote"], order)
+                    self.assertEqual(validate(text, proposal), 10)
+
+    def test_explicit_revision_changes_total_but_ambiguous_edits_need_review(self):
+        for text in ["Book 10, change the order from 10 to 12.",
+                     "Imam 10; keičiame kiekį iš 10 į 12."]:
+            self.assertEqual(validate(text, commitment_rule(text)), 12)
+        for text in ["Book 10 or 12.", "Imam 10, ar 12?", "Book 10, book 12.",
+                     "Imame 10 – 12 lempų.", "Book 10, could we change to 12?",
+                     "We need 10, maybe 12.", "Book 10,5.", "Ar 12 kainuotų tiek pat?"]:
+            with self.subTest(text=text):
+                self.assertIsNone(validate(text, commitment_rule(text)))
+
     def test_missing_trimis_is_an_evidence_gap_even_with_a_correct_proposal(self):
         case = self.cases["lt-05"]
         proposal = {"quantity": 3, "quote": "ties trimis stovais"}
