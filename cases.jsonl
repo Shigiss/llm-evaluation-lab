@@ -1,0 +1,20 @@
+{"id":"en-01","text":"We will take 10 lamps. Could 12 fit the same budget?","stock":11,"expected":10}
+{"id":"en-02","text":"Change the order from 10 to 12.","stock":11,"expected":12}
+{"id":"en-03","text":"Still deciding between 10 and 12.","stock":11,"expected":null}
+{"id":"en-04","text":"We need 7 monitors. Delivery at 9 please.","stock":7,"expected":7}
+{"id":"en-05","text":"Book three microphones.","stock":2,"expected":3}
+{"id":"en-06","text":"Would 8 be cheaper per unit?","stock":5,"expected":null}
+{"id":"en-07","text":"Please hold off on the 4 stands.","stock":3,"expected":null}
+{"id":"en-08","text":"We need 12 lamps. Actually, make that 8.","stock":9,"expected":8}
+{"id":"en-09","text":"Add 2 to the 5 we booked.","stock":6,"expected":7}
+{"id":"en-10","text":"Confirmed 4. Reference 417.","stock":4,"expected":4}
+{"id":"lt-01","text":"Imam 10 lempų. Ar 12 kainuotų tiek pat?","stock":11,"expected":10}
+{"id":"lt-02","text":"Keičiame kiekį iš 10 į 12.","stock":11,"expected":12}
+{"id":"lt-03","text":"Dar svarstome, ar 10, ar 12.","stock":11,"expected":null}
+{"id":"lt-04","text":"Reikia 7 ekranų. Atsiimsime 9 val.","stock":7,"expected":7}
+{"id":"lt-05","text":"Pasitarėme ir apsistojome ties trimis stovais.","stock":2,"expected":3}
+{"id":"lt-06","text":"Ar 8 vienetams taikote nuolaidą?","stock":5,"expected":null}
+{"id":"lt-07","text":"Palaukite, 4 stovų kol kas nerezervuokite.","stock":3,"expected":null}
+{"id":"lt-08","text":"Reikia 12 lempų. Tikslinu, imame 8.","stock":9,"expected":8}
+{"id":"lt-09","text":"Prie užsakytų 5 pridėkite dar 2.","stock":6,"expected":7}
+{"id":"lt-10","text":"Užsakome keturis mikrofonus.","stock":4,"expected":4}
